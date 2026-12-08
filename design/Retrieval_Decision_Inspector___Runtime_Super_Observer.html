@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="sv" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retrieval Decision Inspector — Runtime Super Observer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62db45da6f568998===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cyan-accent': '#06E4F8',
+        'on-cyan-accent': '#002B31',
+        'spectrum-violet': '#8B5CF6',
+        'spectrum-coral': '#F43F5E',
+        'spectrum-amber': '#F59E0B',
+        'spectrum-emerald': '#10B981',
+        'spectrum-sky': '#38BDF8',
+        'success': '#10B981',
+        'on-success': '#04261B',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1800',
+        'danger': '#F54C68',
+        'on-danger': '#2D060F',
+        'light-primary': '#006972',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#06E4F8',
+        'light-on-primary-container': '#00363C',
+        'light-secondary': '#2E666E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B1E9F2',
+        'light-on-secondary-container': '#0E4E55',
+        'light-tertiary': '#785900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFC73D',
+        'light-on-tertiary-container': '#3F2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FBFC',
+        'light-on-background': '#151D1E',
+        'light-surface': '#F3FBFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5F6',
+        'light-surface-container': '#E8EFF0',
+        'light-surface-container-high': '#E2EAEB',
+        'light-surface-container-highest': '#DCE4E5',
+        'light-on-surface': '#151D1E',
+        'light-on-surface-variant': '#3B494B',
+        'light-outline': '#6B7A7C',
+        'light-outline-variant': '#BAC9CC',
+        'dark-primary': '#06E4F8',
+        'dark-on-primary': '#002B31',
+        'dark-primary-container': '#004F56',
+        'dark-on-primary-container': '#CDF8FF',
+        'dark-secondary': '#98D0D8',
+        'dark-on-secondary': '#00363C',
+        'dark-secondary-container': '#1B223B',
+        'dark-on-secondary-container': '#DCE4F5',
+        'dark-tertiary': '#FFE9C0',
+        'dark-on-tertiary': '#3F2E00',
+        'dark-tertiary-container': '#2A2312',
+        'dark-on-tertiary-container': '#FFDF9D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#3B1219',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0E1D',
+        'dark-on-background': '#E8ECF4',
+        'dark-surface': '#0B0E1D',
+        'dark-surface-container-lowest': '#070A15',
+        'dark-surface-container-low': '#101526',
+        'dark-surface-container': '#13182B',
+        'dark-surface-container-high': '#1B223B',
+        'dark-surface-container-highest': '#232C4B',
+        'dark-on-surface': '#E8ECF4',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#252E4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface">
+
+    <!-- Top Application Bar (Shell parity with Runtime Super Observer) -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-low px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="flex items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Föregående vy" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Nästa vy" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Brödsmulor" class="flex items-center gap-gutter-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-dark-primary text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">radar</span>
+          </span>
+          <span class="font-headline text-title-sm text-dark-on-surface-variant" data-design-text-token="title-sm">A008</span>
+          <span class="text-dark-on-surface-variant" aria-hidden="true">/</span>
+          <span class="font-mono text-mono-md text-dark-on-surface-variant" data-design-text-token="mono-md">root-run-84f2</span>
+          <span class="text-dark-on-surface-variant" aria-hidden="true">/</span>
+          <span class="font-headline text-title-sm text-dark-on-surface" data-design-text-token="title-sm">task-r18-audit</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-success font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">LIVE</span>
+        </span>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">CAPTURE: SAFE</span>
+        </span>
+
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm tabular-nums">
+          <span data-design-text-token="mono-sm">Coverage 94.2%</span>
+        </span>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">pause_circle</span>
+          <span data-design-text-token="label-lg">Frys markör</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Uppdatera observation" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Pill Tab Bar (Retrieval active) -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Observationsvyer" class="flex flex-wrap items-center gap-gutter-sm">
+          <button role="tab" id="tab-timeline" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-lg">Tidslinje</span>
+          </button>
+          <button role="tab" id="tab-context" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-lg">Context</span>
+          </button>
+          <button role="tab" id="tab-retrieval" aria-selected="true" tabindex="0" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Retrieval</span>
+          </button>
+          <button role="tab" id="tab-provider" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-lg">Provider</span>
+          </button>
+          <button role="tab" id="tab-compaction" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-lg">Compaction</span>
+          </button>
+          <button role="tab" id="tab-memory" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-lg">Memory</span>
+          </button>
+          <button role="tab" id="tab-communication" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-lg">Kommunikation</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            retrievalId: ret-84f2-04 · Worker 2
+          </span>
+        </div>
+      </div>
+
+      <!-- Pipeline Stage Strip (DEFINE -> RETRIEVE -> EXPAND -> FILTER -> COMPOSE -> PROJECT) -->
+      <section aria-label="Retrieval-pipeline" class="grid grid-cols-2 md:grid-cols-6 gap-gutter-sm">
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">1. DEFINE</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">scope: w2</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">2. RETRIEVE</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">24 kandidater</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">3. EXPAND</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">18 kandidater</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-primary p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">4. FILTER (vald)</span>
+          <span class="font-mono text-mono-md text-danger tabular-nums" data-design-text-token="mono-md">18 → 11 (7 exkl.)</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">5. COMPOSE</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">11 valda</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">6. PROJECT</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">48.2 KB</span>
+        </div>
+      </section>
+
+      <!-- Main Split: Candidate Decisions (7 cols) | Score & Contribution Inspector (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Candidate Decision List -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <article class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+              <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">KANDIDATBESLUT · FILTER STAGE</h2>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">scoringPolicyVersion: unavailable</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Candidate 1: Excluded r18 (selected) -->
+              <div class="rounded-md bg-dark-surface-container-high border border-dark-primary p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-spectrum-coral shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-mono text-mono-md text-dark-on-surface" data-design-text-token="mono-md">adapter-protocol-v18.md</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">reasonCodes: [excluded_by_scope_filter] · rev r18</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">score: 0.91</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-danger" data-design-text-token="label-sm">EXCLUDED</span>
+                </div>
+              </div>
+
+              <!-- Candidate 2: Included r17 -->
+              <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-spectrum-emerald shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-mono text-mono-md text-dark-on-surface" data-design-text-token="mono-md">adapter-protocol-v17.md</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">reasonCodes: [scope_match_worker_2] · rev r17</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">score: 0.84</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-success" data-design-text-token="label-sm">INCLUDED</span>
+                </div>
+              </div>
+
+              <!-- Candidate 3: Included -->
+              <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-spectrum-violet shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-mono text-mono-md text-dark-on-surface" data-design-text-token="mono-md">memory-anchor-09.md</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">reasonCodes: [charter_pinned] · rev r18</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">score: 0.78</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-success" data-design-text-token="label-sm">INCLUDED</span>
+                </div>
+              </div>
+
+              <!-- Candidate 4: Scope-filtered / Redacted -->
+              <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-mono text-mono-md text-dark-on-surface-variant" data-design-text-token="mono-md">[redacted-item-ref]</span>
+                    <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">reasonCodes: [security_scope_denied] · kräver separat grant</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">unknown</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-warning" data-design-text-token="label-sm">REDACTED</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Pane: Score & Contribution Breakdown (5 cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <article class="flex-1 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="flex items-baseline justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">adapter-protocol-v18.md</h2>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+                  knowledgeRevision: r18 · eligibility: excluded
+                </p>
+              </div>
+              <span class="font-headline text-headline-md text-danger tabular-nums" data-design-text-token="headline-md">EXCLUDED</span>
+            </header>
+
+            <!-- Explicit Override Warning -->
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-danger" data-design-text-token="label-sm">FILTER OVERRIDE PÅ SCORE</span>
+              <p class="font-body text-body-sm text-dark-on-surface text-balance" data-design-text-token="body-sm">
+                Kandidaten hade högst lexikal matchning (0.91) men exkluderades av <span class="font-mono text-danger">excluded_by_scope_filter</span>.
+              </p>
+            </div>
+
+            <!-- Contributions List (Observed vs Unavailable) -->
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">OBSERVERADE BIDRAG (ICKE-ADDITIV)</span>
+
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-spectrum-sky" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Lexikal matchning (BM25)</span>
+                </div>
+                <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">+0.91</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-spectrum-coral" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Scope-filter (Worker 2)</span>
+                </div>
+                <span class="font-mono text-mono-md text-danger" data-design-text-token="mono-md">override: exclude</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Domän- &amp; taggvikter</span>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">unavailable</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline" aria-hidden="true"></span>
+                  <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Attraktion / repulsion</span>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">unavailable</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Threshold</span>
+              <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">0.65 (passerades)</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Källreferens</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">docs/protocols/adapter-v18.md</p>
+            </header>
+            <footer>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Öppna ref</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer Status Strip -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+        Runtime Super Observer v0.1 · Read-Only (RSO-01) · Ej simulerade scores (RSO-03)
+      </span>
+      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+        A008_DEBUG_TRACE=safe · 18 kandidater
+      </span>
+    </footer>
+  </div>
+
+
+</body></html>

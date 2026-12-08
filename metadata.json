@@ -1,0 +1,6 @@
+{
+  "name": "Runtime Super Observer",
+  "description": "Read-only runtime observability workbench for multi-agent context, retrieval, provider calls, compaction, memory ingestion, and communication telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

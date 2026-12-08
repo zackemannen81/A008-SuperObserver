@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="sv" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runtime Super Observer — Midnight Neon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62db45da6f568998===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cyan-accent': '#06E4F8',
+        'on-cyan-accent': '#002B31',
+        'spectrum-violet': '#8B5CF6',
+        'spectrum-coral': '#F43F5E',
+        'spectrum-amber': '#F59E0B',
+        'spectrum-emerald': '#10B981',
+        'spectrum-sky': '#38BDF8',
+        'success': '#10B981',
+        'on-success': '#04261B',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1800',
+        'danger': '#F54C68',
+        'on-danger': '#2D060F',
+        'light-primary': '#006972',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#06E4F8',
+        'light-on-primary-container': '#00363C',
+        'light-secondary': '#2E666E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B1E9F2',
+        'light-on-secondary-container': '#0E4E55',
+        'light-tertiary': '#785900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFC73D',
+        'light-on-tertiary-container': '#3F2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FBFC',
+        'light-on-background': '#151D1E',
+        'light-surface': '#F3FBFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF5F6',
+        'light-surface-container': '#E8EFF0',
+        'light-surface-container-high': '#E2EAEB',
+        'light-surface-container-highest': '#DCE4E5',
+        'light-on-surface': '#151D1E',
+        'light-on-surface-variant': '#3B494B',
+        'light-outline': '#6B7A7C',
+        'light-outline-variant': '#BAC9CC',
+        'dark-primary': '#06E4F8',
+        'dark-on-primary': '#002B31',
+        'dark-primary-container': '#004F56',
+        'dark-on-primary-container': '#CDF8FF',
+        'dark-secondary': '#98D0D8',
+        'dark-on-secondary': '#00363C',
+        'dark-secondary-container': '#1B223B',
+        'dark-on-secondary-container': '#DCE4F5',
+        'dark-tertiary': '#FFE9C0',
+        'dark-on-tertiary': '#3F2E00',
+        'dark-tertiary-container': '#2A2312',
+        'dark-on-tertiary-container': '#FFDF9D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#3B1219',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0E1D',
+        'dark-on-background': '#E8ECF4',
+        'dark-surface': '#0B0E1D',
+        'dark-surface-container-lowest': '#070A15',
+        'dark-surface-container-low': '#101526',
+        'dark-surface-container': '#13182B',
+        'dark-surface-container-high': '#1B223B',
+        'dark-surface-container-highest': '#232C4B',
+        'dark-on-surface': '#E8ECF4',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#252E4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface">
+
+    <!-- Top Application Bar (MyDisk-inspired breadcrumb + status + icon actions) -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-low px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="flex items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Föregående vy" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Nästa vy" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <nav aria-label="Brödsmulor" class="flex items-center gap-gutter-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-dark-primary text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">radar</span>
+          </span>
+          <span class="font-headline text-title-sm text-dark-on-surface-variant" data-design-text-token="title-sm">A008</span>
+          <span class="text-dark-on-surface-variant" aria-hidden="true">/</span>
+          <span class="font-mono text-mono-md text-dark-on-surface-variant" data-design-text-token="mono-md">root-run-84f2</span>
+          <span class="text-dark-on-surface-variant" aria-hidden="true">/</span>
+          <span class="font-headline text-title-sm text-dark-on-surface" data-design-text-token="title-sm">task-r18-audit</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-success font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">LIVE</span>
+        </span>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">CAPTURE: SAFE</span>
+        </span>
+
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm tabular-nums">
+          <span data-design-text-token="mono-sm">Coverage 94.2%</span>
+        </span>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="freeze-toggle" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">pause_circle</span>
+          <span data-design-text-token="label-lg">Frys markör</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Uppdatera observation" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Pill Tab Bar + Filter Strip (MyDisk Solhjul / Treemap / Träd / Analys pill style) -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div role="tablist" aria-label="Observationsvyer" class="flex flex-wrap items-center gap-gutter-sm">
+            <button role="tab" id="tab-timeline" aria-selected="true" aria-controls="panel-timeline" tabindex="0" data-tab-target="panel-timeline" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Tidslinje</span>
+            </button>
+            <button role="tab" id="tab-context" aria-selected="false" aria-controls="panel-context" tabindex="-1" data-tab-target="panel-context" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-lg">Context</span>
+            </button>
+            <button role="tab" id="tab-retrieval" aria-selected="false" aria-controls="panel-retrieval" tabindex="-1" data-tab-target="panel-retrieval" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-lg">Retrieval</span>
+            </button>
+            <button role="tab" id="tab-provider" aria-selected="false" aria-controls="panel-timeline" tabindex="-1" data-tab-target="panel-timeline" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-lg">Provider</span>
+            </button>
+            <button role="tab" id="tab-compaction" aria-selected="false" aria-controls="panel-timeline" tabindex="-1" data-tab-target="panel-timeline" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-lg">Compaction</span>
+            </button>
+            <button role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-timeline" tabindex="-1" data-tab-target="panel-timeline" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-lg">Memory</span>
+            </button>
+            <button role="tab" id="tab-communication" aria-selected="false" aria-controls="panel-timeline" tabindex="-1" data-tab-target="panel-timeline" class="observer-tab px-gutter-lg py-gutter-sm rounded-md bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-lg">Kommunikation</span>
+            </button>
+          </div>
+
+          <!-- Read-only invariance notice & iteration stepper -->
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              Turn 04 · 388 tool calls · 2h 17m 34s
+            </span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface hover:bg-dark-surface-container-high" data-design-text-token="mono-sm">
+                &lt; Föreg. iter
+              </button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface hover:bg-dark-surface-container-high" data-design-text-token="mono-sm">
+                Nästa iter &gt;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 1: Tidslinje (3-pane Run Tree + Global Swimlanes + Inspector) -->
+        <div role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline" tabindex="0" class="observer-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left Pane: Run Tree (3 cols) -->
+          <section class="lg:col-span-3 flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">RUN TREE · A008</h2>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 aktörer</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Master Node -->
+                <button type="button" data-worker="master" class="worker-select w-full text-left rounded-md bg-dark-surface-container-high border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-sky shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Master</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">a008.coordinator</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">r18</span>
+                </button>
+
+                <!-- Worker 1 -->
+                <button type="button" data-worker="w1" class="worker-select w-full text-left rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-violet shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Worker 1</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">ContextBuilder</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">r18</span>
+                </button>
+
+                <!-- Worker 2 (Selected with revision mismatch r17 vs r18!) -->
+                <button type="button" data-worker="w2" class="worker-select w-full text-left rounded-md bg-dark-surface-container-high border border-dark-primary p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-coral shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Worker 2</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">ProtocolAdapter</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-danger tabular-nums" data-design-text-token="mono-sm">r17 !</span>
+                </button>
+
+                <!-- Worker 3 -->
+                <button type="button" data-worker="w3" class="worker-select w-full text-left rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-amber shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Worker 3</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">MemoryIngest</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">unassigned</span>
+                </button>
+
+                <!-- Worker 4 -->
+                <button type="button" data-worker="w4" class="worker-select w-full text-left rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-emerald shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Worker 4</span>
+                      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Verifier</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">r18</span>
+                </button>
+              </div>
+
+              <!-- Legend for spectrum blocks -->
+              <div class="mt-auto pt-gutter-md border-t border-dark-outline-variant flex flex-wrap gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-spectrum-violet" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Context</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-spectrum-sky" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Model</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-spectrum-emerald" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Tools</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-spectrum-amber" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Väntan</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-spectrum-coral" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Avvikelse / Gap</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Center Pane: Global Swimlanes & Treemap-style Execution Blocks (5 cols) -->
+          <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">GLOBAL SWIMLANES · OBSERVED TIMELINE</h2>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">00:00 → 02:17:34</span>
+              </header>
+
+              <!-- Time Axis -->
+              <div class="grid grid-cols-5 text-dark-on-surface-variant font-mono text-mono-sm tabular-nums border-b border-dark-outline-variant pb-gutter-xs">
+                <span>00:00</span>
+                <span>00:34</span>
+                <span>01:08</span>
+                <span>01:42</span>
+                <span class="text-right">02:17</span>
+              </div>
+
+              <!-- Swimlane Rows (Vibrant MyDisk Treemap-style blocks with dark gaps) -->
+              <div class="flex flex-col gap-gutter-md">
+                <!-- Master Lane -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Master</span>
+                    <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 interventioner</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-gutter-xs h-10 bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+                    <div class="col-span-2 rounded-sm bg-spectrum-violet flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold" title="Context build">ctx</div>
+                    <div class="col-span-3 rounded-sm bg-spectrum-sky flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold" title="Model dispatch">llm</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-amber flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold" title="Delegation wait">wait</div>
+                    <div class="col-span-3 rounded-sm bg-spectrum-sky flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold" title="Model review">llm</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-emerald flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold" title="Commit">done</div>
+                  </div>
+                </div>
+
+                <!-- Worker 1 Lane -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Worker 1 · ContextBuilder</span>
+                    <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">98 tool calls</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-gutter-xs h-10 bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+                    <div class="col-span-1"></div>
+                    <div class="col-span-3 rounded-sm bg-spectrum-violet flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">ret</div>
+                    <div class="col-span-4 rounded-sm bg-spectrum-emerald flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">tools ×98</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-sky flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">llm</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-violet flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">proj</div>
+                  </div>
+                </div>
+
+                <!-- Worker 2 Lane (Highlights r17 mismatch in coral) -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">Worker 2 · ProtocolAdapter (vald)</span>
+                    <span class="font-mono text-mono-sm text-danger tabular-nums" data-design-text-token="mono-sm">r17 avvikelse</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-gutter-xs h-10 bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-primary">
+                    <div class="col-span-2"></div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-violet flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">env</div>
+                    <div class="col-span-3 rounded-sm bg-spectrum-coral flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">r17 ≠ r18</div>
+                    <div class="col-span-3 rounded-sm bg-spectrum-emerald flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">tools</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-amber flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">wait</div>
+                  </div>
+                </div>
+
+                <!-- Worker 3 Lane (MemoryIngest with unassigned gap) -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Worker 3 · MemoryIngest</span>
+                    <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">2 unassigned</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-gutter-xs h-10 bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+                    <div class="col-span-5"></div>
+                    <div class="col-span-3 rounded-sm bg-spectrum-amber flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">analysis?</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-coral flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">gap</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-emerald flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">commit</div>
+                  </div>
+                </div>
+
+                <!-- Worker 4 Lane -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Worker 4 · Verifier</span>
+                    <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">114 tool calls</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-gutter-xs h-10 bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+                    <div class="col-span-4"></div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-amber flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">wait</div>
+                    <div class="col-span-4 rounded-sm bg-spectrum-emerald flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">verify ×114</div>
+                    <div class="col-span-2 rounded-sm bg-spectrum-sky flex items-center justify-center font-mono text-mono-sm text-dark-surface-container-lowest font-semibold">ok</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Context Envelope Treemap Strip (MyDisk Treemap-inspired proportional bar) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-baseline justify-between gap-gutter-md">
+                <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">KONTEXTPROPORTION · WORKER 2 ENVELOPE</h2>
+                <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">142.8 KB · 36.4k tok</span>
+              </header>
+
+              <div class="grid grid-cols-12 gap-gutter-xs h-12 bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+                <div class="col-span-4 rounded-sm bg-spectrum-violet p-gutter-xs flex flex-col justify-between overflow-hidden">
+                  <span class="font-label text-label-sm text-dark-surface-container-lowest font-semibold" data-design-text-token="label-sm">Envelope</span>
+                  <span class="font-mono text-mono-sm text-dark-surface-container-lowest tabular-nums" data-design-text-token="mono-sm">48.2 KB</span>
+                </div>
+                <div class="col-span-3 rounded-sm bg-spectrum-sky p-gutter-xs flex flex-col justify-between overflow-hidden">
+                  <span class="font-label text-label-sm text-dark-surface-container-lowest font-semibold" data-design-text-token="label-sm">History</span>
+                  <span class="font-mono text-mono-sm text-dark-surface-container-lowest tabular-nums" data-design-text-token="mono-sm">36.1 KB</span>
+                </div>
+                <div class="col-span-2 rounded-sm bg-spectrum-emerald p-gutter-xs flex flex-col justify-between overflow-hidden">
+                  <span class="font-label text-label-sm text-dark-surface-container-lowest font-semibold" data-design-text-token="label-sm">Tools</span>
+                  <span class="font-mono text-mono-sm text-dark-surface-container-lowest tabular-nums" data-design-text-token="mono-sm">28.4 KB</span>
+                </div>
+                <div class="col-span-2 rounded-sm bg-spectrum-amber p-gutter-xs flex flex-col justify-between overflow-hidden">
+                  <span class="font-label text-label-sm text-dark-surface-container-lowest font-semibold" data-design-text-token="label-sm">System</span>
+                  <span class="font-mono text-mono-sm text-dark-surface-container-lowest tabular-nums" data-design-text-token="mono-sm">19.5 KB</span>
+                </div>
+                <div class="col-span-1 rounded-sm bg-spectrum-coral p-gutter-xs flex flex-col justify-between overflow-hidden">
+                  <span class="font-label text-label-sm text-dark-surface-container-lowest font-semibold" data-design-text-token="label-sm">Gap</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Right Pane: Inspector (4 cols — mirrors MyDisk's right-hand summary + breakdown list + bottom action card) -->
+          <section class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex-1 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+              <!-- Inspector Header (MyDisk Boot (C:) 933 GB style) -->
+              <header class="flex items-baseline justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Worker 2</h2>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    attempt-03 · traceId tr-84f2-09
+                  </p>
+                </div>
+                <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">142.8 KB</span>
+              </header>
+
+              <!-- Revision & Causation Chain (Section 11 scenario) -->
+              <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-danger" data-design-text-token="label-sm">REVISIONSAVVIKELSE OBSERVERAD</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">RSO-06</span>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">
+                  Worker 2 kör mot protokoll <span class="font-mono text-danger">r17</span> medan auktoritativ revision <span class="font-mono text-success">r18</span> finns i repository.
+                </p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant text-balance" data-design-text-token="mono-sm">
+                  Orsak: r18 exkluderades av scopefilter i FILTER-stage
+                </p>
+              </div>
+
+              <!-- Breakdown List (MyDisk right-hand color-dot list) -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-violet" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">ContextProjection / Envelope</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">48.2 KB</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-sky" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Append-only Historik</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">36.1 KB</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-emerald" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Tool-definitioner (14 st)</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">28.4 KB</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-amber" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Systeminstruktioner</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">19.5 KB</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-outline" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Provider-payload (CLI)</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">redacted</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-spectrum-coral" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Cached input tokens</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">unknown</span>
+                </div>
+              </div>
+
+              <!-- Footer Metrics (mirrors MyDisk Ledigt utrymme / Free + collected) -->
+              <div class="mt-auto pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Prefix-stabilitet (bytes)</span>
+                  <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">87.4%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Context savings vs baseline</span>
+                  <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">31.2%</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bottom Summary Action Card (mirrors MyDisk Rensningsförslag + Visa) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Korrelationsluckor</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">2 unassigned events i memory-efterarbete</p>
+              </header>
+              <footer>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                  <span data-design-text-token="label-lg">Visa diff</span>
+                </button>
+              </footer>
+            </article>
+          </section>
+        </div>
+
+        <!-- TAB PANEL 2: Context Inspector (RSO-04: 5 separate surfaces) -->
+        <div role="tabpanel" id="panel-context" aria-labelledby="tab-context" tabindex="0" hidden class="observer-panel grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">(A) PERSISTENT STATE &amp; (B) KANDIDATER</h2>
+            <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Knowledge revision: <span class="font-mono text-dark-primary">rev-2026-11-28-r18</span></p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">18 kandidater hämtade, 11 inkluderade, 7 exkluderade.</p>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">(C) CONTEXT ENVELOPE</h2>
+            <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Digest: <span class="font-mono text-dark-on-surface-variant">sha256:9f41...c802</span></p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">142.8 KB observerat före adaptergräns.</p>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">(D) SERIALISERAD REQUEST &amp; (E) USAGE</h2>
+            <p class="font-body text-body-md text-warning" data-design-text-token="body-md">Status: redacted (safe mode)</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Input: 36,410 tok · Cached: unknown</p>
+          </article>
+        </div>
+
+        <!-- TAB PANEL 3: Retrieval Decision Inspector -->
+        <div role="tabpanel" id="panel-retrieval" aria-labelledby="tab-retrieval" tabindex="0" hidden class="observer-panel rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">RETRIEVAL PIPELINE · DEFINE → RETRIEVE → EXPAND → FILTER → COMPOSE → PROJECT</h2>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">scoringPolicyVersion: unavailable</span>
+          </header>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">INCLUDED · r17</span>
+              <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">adapter-protocol-v17.md</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Reason: scope_match_worker_2</span>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-danger" data-design-text-token="mono-sm">EXCLUDED · r18</span>
+              <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">adapter-protocol-v18.md</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Reason: excluded_by_scope_filter</span>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">UNAVAILABLE</span>
+              <span class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Domän- &amp; attraktionsvikter</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Ej implementerat i denna revision (simuleras ej).</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer Status Strip (mirrors MyDisk v2.6.1 footer) -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+        Runtime Super Observer v0.1 · Read-Only (RSO-01) · Inga extra modellrequests
+      </span>
+      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+        A008_DEBUG_TRACE=safe · Buffer 14.2 / 64.0 MB
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.observer-tab');
+      const panels = document.querySelectorAll('.observer-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-tab-target');
+          tabs.forEach((t) => {
+            const isActive = t === tab;
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            t.setAttribute('tabindex', isActive ? '0' : '-1');
+            if (isActive) {
+              t.classList.remove('bg-dark-surface-container', 'text-dark-on-surface-variant', 'border', 'border-dark-outline-variant');
+              t.classList.add('bg-dark-primary', 'text-dark-on-primary');
+            } else {
+              t.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+              t.classList.add('bg-dark-surface-container', 'text-dark-on-surface-variant', 'border', 'border-dark-outline-variant');
+            }
+          });
+          panels.forEach((panel) => {
+            if (panel.id === targetId) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const freezeBtn = document.getElementById('freeze-toggle');
+      if (freezeBtn) {
+        let frozen = false;
+        freezeBtn.addEventListener('click', () => {
+          frozen = !frozen;
+          const label = freezeBtn.querySelector('[data-design-text-token="label-lg"]');
+          if (label) {
+            label.textContent = frozen ? 'Återuppta live' : 'Frys markör';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
